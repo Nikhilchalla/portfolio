@@ -513,7 +513,24 @@ export function Portfolio() {
   const [dark, setDark] = useState(false);
   const [clock, setClock] = useState("--:--");
   const [incident, setIncident] = useState<"break" | "clear" | null>(null);
+  const [active, setActive] = useState("top");
   const incidentTimers = useRef<number[]>([]);
+
+  useEffect(() => {
+    const ids = ["contact", "work", "projects", "github", "stack"];
+    const onScroll = () => {
+      const line = 160;
+      let current = "top";
+      for (const id of ids) {
+        const el = document.getElementById(id);
+        if (el && el.getBoundingClientRect().top <= line) current = id;
+      }
+      setActive(current);
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   function tripIncident() {
     playClick("alarm");
@@ -841,12 +858,20 @@ export function Portfolio() {
         <aside className="hidden lg:block">
           <nav className="sticky top-24 space-y-3 text-sm text-faint">
             <p className="font-mono text-xs tracking-widest">INDEX</p>
-            <a className="block text-fg" href="#top">Home</a>
-            <a className="block hover:text-fg" href="#contact">Contact</a>
-            <a className="block hover:text-fg" href="#work">Work</a>
-            <a className="block hover:text-fg" href="#projects">Projects</a>
-            <a className="block hover:text-fg" href="#github">GitHub</a>
-            <a className="block hover:text-fg" href="#stack">Stack</a>
+            {(
+              [
+                ["#top", "top", "Home"],
+                ["#contact", "contact", "Contact"],
+                ["#work", "work", "Work"],
+                ["#projects", "projects", "Projects"],
+                ["#github", "github", "GitHub"],
+                ["#stack", "stack", "Stack"],
+              ] as const
+            ).map(([href, id, label]) => (
+              <a key={id} className={`block transition-colors hover:text-fg ${active === id ? "text-fg" : ""}`} href={href}>
+                {label}
+              </a>
+            ))}
           </nav>
         </aside>
       </div>
