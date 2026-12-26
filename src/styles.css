@@ -281,6 +281,36 @@
   }
 }
 
+@keyframes flag-wave {
+  0% {
+    transform: translateY(0) rotate(0);
+  }
+  35% {
+    transform: translateY(-1px) rotate(-6deg);
+  }
+  70% {
+    transform: translateY(0) rotate(4deg);
+  }
+  100% {
+    transform: translateY(0) rotate(0);
+  }
+}
+
+@keyframes ticket-in {
+  0% {
+    opacity: 0;
+    transform: translateY(-10px) rotate(-2deg) scale(0.96);
+  }
+  70% {
+    opacity: 1;
+    transform: translateY(2px) rotate(0.4deg) scale(1);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) rotate(0) scale(1);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

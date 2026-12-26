@@ -286,6 +286,124 @@ function playClick(kind: "open" | "close" | "tap" | "theme" | "alarm") {
   }
 }
 
+const trips = [
+  { id: "my", country: "Malaysia", when: "February 2026", places: "Kuala Lumpur · Langkawi" },
+  { id: "jp", country: "Japan", when: "September 2026", places: "Tokyo" },
+  { id: "tw", country: "Taiwan", when: "September 2026", places: "Hualien" },
+  { id: "vn", country: "Vietnam", when: "October 2026", places: "Hanoi" },
+] as const;
+
+function starPoints(cx: number, cy: number, r: number, points = 5) {
+  return Array.from({ length: points * 2 }, (_, i) => {
+    const radius = i % 2 === 0 ? r : r * 0.4;
+    const angle = -Math.PI / 2 + (i * Math.PI) / points;
+    return `${cx + Math.cos(angle) * radius},${cy + Math.sin(angle) * radius}`;
+  }).join(" ");
+}
+
+function TripFlag({ id }: { id: (typeof trips)[number]["id"] }) {
+  if (id === "my") {
+    return (
+      <svg viewBox="0 0 28 14" className="h-full w-full">
+        {Array.from({ length: 14 }, (_, i) => (
+          <rect key={i} y={i} width="28" height="1" fill={i % 2 ? "#fff" : "#CC0001"} />
+        ))}
+        <rect width="12" height="7" fill="#010066" />
+        <circle cx="5.1" cy="3.5" r="2.05" fill="#FFCC00" />
+        <circle cx="5.9" cy="3.5" r="1.55" fill="#010066" />
+        <polygon points={starPoints(8.4, 3.5, 1.35)} fill="#FFCC00" />
+      </svg>
+    );
+  }
+  if (id === "jp") {
+    return (
+      <svg viewBox="0 0 30 20" className="h-full w-full">
+        <rect width="30" height="20" fill="#fff" />
+        <circle cx="15" cy="10" r="5.2" fill="#BC002D" />
+      </svg>
+    );
+  }
+  if (id === "tw") {
+    return (
+      <svg viewBox="0 0 30 20" className="h-full w-full">
+        <rect width="30" height="20" fill="#FE0000" />
+        <rect width="15" height="10" fill="#000095" />
+        <circle cx="7.5" cy="5" r="2.1" fill="#fff" />
+        <polygon points={starPoints(7.5, 5, 3.1, 12)} fill="#fff" />
+      </svg>
+    );
+  }
+  return (
+    <svg viewBox="0 0 30 20" className="h-full w-full">
+      <rect width="30" height="20" fill="#DA251D" />
+      <polygon points={starPoints(15, 10, 5)} fill="#FF0" />
+    </svg>
+  );
+}
+
+function TravelLine() {
+  const [open, setOpen] = useState<(typeof trips)[number]["id"] | null>(null);
+  const rootRef = useRef<HTMLDivElement>(null);
+  const trip = trips.find((item) => item.id === open);
+
+  useEffect(() => {
+    if (!open) return;
+    const onPointer = (event: PointerEvent) => {
+      if (!rootRef.current?.contains(event.target as Node)) setOpen(null);
+    };
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setOpen(null);
+    };
+    document.addEventListener("pointerdown", onPointer);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("pointerdown", onPointer);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [open]);
+
+  return (
+    <div ref={rootRef}>
+      <p className="flex items-start gap-3 text-muted">
+        <span className="relative mt-0.5 inline-block h-4 w-10 shrink-0" aria-hidden>
+          <svg viewBox="0 0 24 24" className="absolute h-3.5 w-3.5 text-fg animate-[flight_2.4s_ease-in-out_infinite]">
+            <path fill="currentColor" d="M2 13 L22 4 L14 20 L11 13 Z" />
+          </svg>
+        </span>
+        <span>
+          New cities and countries, usually before the itinerary is finished.
+          <span className="ml-2 inline-flex items-center gap-1.5 align-[-2px]">
+            {trips.map((item) => (
+              <button
+                key={item.id}
+                type="button"
+                aria-expanded={open === item.id}
+                aria-label={`${item.country}, ${item.when}, ${item.places}`}
+                onClick={() => {
+                  const next = open === item.id ? null : item.id;
+                  playClick(next ? "open" : "close");
+                  setOpen(next);
+                }}
+                className="inline-flex h-4 w-6 overflow-hidden rounded-[2px] ring-1 ring-fg/40 transition-transform duration-200 hover:-translate-y-0.5 hover:animate-[flag-wave_500ms_ease-in-out]"
+              >
+                <TripFlag id={item.id} />
+              </button>
+            ))}
+          </span>
+        </span>
+      </p>
+      {trip ? (
+        <article className="mt-3 ml-[3.25rem] max-w-xs origin-top animate-[ticket-in_420ms_ease-out] border border-fg bg-bg px-4 py-3 text-fg shadow-[4px_4px_0_0_var(--fg)]">
+          <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-faint">2026</p>
+          <p className="mt-1 font-display text-2xl leading-none">{trip.country}</p>
+          <p className="mt-2 text-sm">{trip.when}</p>
+          <p className="text-sm text-muted">{trip.places}</p>
+        </article>
+      ) : null}
+    </div>
+  );
+}
+
 function StackFolders() {
   const [open, setOpen] = useState<Record<string, boolean>>({ Cloud: true });
 
@@ -710,14 +828,7 @@ export function Portfolio() {
                 </span>
                 <span>I eat a lot, and I will order the thing the place is actually known for.</span>
               </p>
-              <p className="flex items-start gap-3 text-muted">
-                <span className="relative mt-0.5 inline-block h-4 w-10 shrink-0" aria-hidden>
-                  <svg viewBox="0 0 24 24" className="absolute h-3.5 w-3.5 text-fg animate-[flight_2.4s_ease-in-out_infinite]">
-                    <path fill="currentColor" d="M2 13 L22 4 L14 20 L11 13 Z" />
-                  </svg>
-                </span>
-                <span>New cities and countries, usually before the itinerary is finished.</span>
-              </p>
+            <TravelLine />
             </div>
           </section>
 
