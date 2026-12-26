@@ -523,7 +523,7 @@ export function Portfolio() {
                 </p>
                 <div className="mt-4 flex flex-wrap items-center gap-3">
                   <a
-                    href="mailto:nikhilchalla511@gmail.com?subject=Let%27s%20work%20together"
+                    href="mailto:hi@nikhilchalla.com?subject=Let%27s%20work%20together"
                     onClick={() => playClick("tap")}
                     className="inline-flex h-10 items-center gap-2 rounded-full bg-fg px-4 text-sm font-medium text-bg"
                   >
@@ -545,8 +545,8 @@ export function Portfolio() {
               {[
                 { label: "GitHub", hint: "Wanna explore?", href: "https://github.com/Nikhilchalla", icon: GithubMark, color: "#24292F" },
                 { label: "LinkedIn", hint: "Let's connect", href: "https://www.linkedin.com/in/nikhil-challa", icon: Linkedin, color: "#0A66C2" },
-                { label: "Email", hint: "nikhilchalla511@gmail.com", href: "mailto:nikhilchalla511@gmail.com", icon: Mail, color: "#EA4335" },
-                { label: "Resume", hint: "Know me", href: "https://drive.google.com/file/d/1g25JjQFO-9tQETk_YjzJHv-q4GoZulNN/view", icon: FileText, color: "#34A853" },
+                { label: "Email", hint: "hi@nikhilchalla.com", href: "mailto:hi@nikhilchalla.com", icon: Mail, color: "#EA4335" },
+                { label: "Resume", hint: "Know me", href: "https://drive.google.com/file/d/18BWVK21qwZEYniq7V18v-g12tBgtgKjr/view?usp=drive_link", icon: FileText, color: "#34A853" },
               ].map((item, index) => {
                 const Icon = item.icon;
                 return (
