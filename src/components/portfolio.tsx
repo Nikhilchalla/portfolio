@@ -875,7 +875,17 @@ export function Portfolio() {
                     <circle cx="58" cy="21" r="3.2" fill="#0a0a0a" />
                   </svg>
                 </span>
-                <span>Sundays are for Max Verstappen and Red Bull. I watch the late braking more carefully than most dashboards.</span>
+                <span>
+                  Sundays are for Max Verstappen and{" "}
+                  <span className="group relative mx-1 inline-flex items-center align-[-0.45em]" role="img" aria-label="Red Bull">
+                    <img
+                      src="/redbull.png"
+                      alt=""
+                      className="h-8 w-auto transition duration-300 ease-out group-hover:-translate-y-1 group-hover:scale-110"
+                    />
+                  </span>
+                  . I watch the late braking more carefully than most dashboards.
+                </span>
               </p>
               <p className="flex items-start gap-3 text-muted">
                 <span className="mt-1 flex h-4 w-10 shrink-0 items-end justify-center gap-1" aria-hidden>
