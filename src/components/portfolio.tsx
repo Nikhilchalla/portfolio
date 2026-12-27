@@ -53,12 +53,12 @@ const projects = [
 ];
 
 const stackRows = [
-  { label: "Cloud", items: ["AWS", "GCP", "VPC", "IAM"] },
-  { label: "Infra", items: ["Terraform", "Kubernetes", "Docker", "Helm"] },
-  { label: "Delivery", items: ["GitHub Actions", "Linux", "Bash", "CI/CD"] },
-  { label: "Languages", items: ["Python", "JavaScript", "TypeScript", "Bash", "SQL"] },
-  { label: "AI", items: ["Groq", "LLaMA 3", "Agents", "APIs"] },
-  { label: "Signal", items: ["Prometheus", "Grafana", "Python", "Node.js"] },
+  { label: "Languages & Scripting", items: ["Python", "Bash Scripting", "JavaScript", "SQL", "Java"] },
+  { label: "DevOps & IaC", items: ["Docker", "Kubernetes", "Terraform", "Ansible", "Jenkins", "GitHub Actions", "Git"] },
+  { label: "Cloud Platforms", items: ["AWS", "EC2", "S3", "VPC", "IAM", "Lambda", "CloudWatch", "EKS", "GCP", "Azure"] },
+  { label: "Development & Databases", items: ["FastAPI", "Node.js", "REST APIs", "PostgreSQL", "MySQL", "MongoDB"] },
+  { label: "Tools & Infrastructure", items: ["Grafana", "Prometheus", "Nginx", "Linux", "Git", "Postman"] },
+  { label: "AI", items: ["Claude", "Codex", "Grok"] },
 ];
 
 type Contribution = { date: string; count: number; level: number };
@@ -166,7 +166,7 @@ function GithubGraph() {
             const first = week.find((day) => day);
             const showMonth = first ? new Date(`${first.date}T00:00:00`).getDate() <= 7 : false;
             return (
-              <div key={weekIndex} className="w-4 text-[10px] text-faint">
+              <div key={weekIndex} className="w-5 text-[10px] text-faint">
                 {showMonth && first ? months[new Date(`${first.date}T00:00:00`).getMonth()] : ""}
               </div>
             );
@@ -178,6 +178,7 @@ function GithubGraph() {
               {week.map((day, dayIndex) => {
                 const dayMerges = day ? (merges[day.date] ?? []) : [];
                 const merged = dayMerges.length > 0;
+                const ink = !day || merged || day.level <= 1 ? "text-black" : "text-white";
                 return (
                   <button
                     key={day?.date ?? `empty-${weekIndex}-${dayIndex}`}
@@ -196,11 +197,11 @@ function GithubGraph() {
                       setTip({ x: box.left + box.width / 2, y: box.top, day, merges: dayMerges });
                     }}
                     onBlur={() => setTip(null)}
-                    className={`flex size-4 items-center justify-center rounded-[3px] transition duration-150 hover:z-10 hover:scale-125 ${
+                    className={`flex size-5 items-center justify-center rounded-[3px] font-mono text-[8px] leading-none tabular-nums transition duration-150 hover:z-10 hover:scale-125 ${ink} ${
                       !day ? "bg-transparent" : merged ? "bg-amber-500" : levelClass[Math.min(day.level, 4)]
                     }`}
                   >
-                    {merged ? <GitMerge className="size-2.5 text-black" /> : null}
+                    {day && day.count > 0 ? day.count : null}
                   </button>
                 );
               })}
@@ -404,8 +405,36 @@ function TravelLine() {
   );
 }
 
+function AiMark({ name }: { name: string }) {
+  if (name === "Claude") {
+    return (
+      <svg viewBox="0 0 24 24" className="size-6" aria-hidden>
+        {Array.from({ length: 12 }, (_, i) => (
+          <rect key={i} x="11.2" y="2.2" width="1.6" height="7.2" rx="0.8" fill="#D97757" transform={`rotate(${i * 30} 12 12)`} />
+        ))}
+      </svg>
+    );
+  }
+  if (name === "Codex") {
+    return (
+      <svg viewBox="0 0 24 24" className="size-6 text-fg" aria-hidden>
+        {Array.from({ length: 6 }, (_, i) => (
+          <ellipse key={i} cx="12" cy="7" rx="1.9" ry="4" fill="currentColor" transform={`rotate(${i * 60} 12 12)`} />
+        ))}
+        <circle cx="12" cy="12" r="2.15" className="fill-bg" />
+      </svg>
+    );
+  }
+  return (
+    <svg viewBox="0 0 24 24" className="size-6" aria-hidden>
+      <rect width="24" height="24" rx="6" className="fill-fg" />
+      <path d="M6.5 16.5 L12.2 6.2 H15.2 L9.5 16.5 Z" className="fill-bg" />
+    </svg>
+  );
+}
+
 function StackFolders() {
-  const [open, setOpen] = useState<Record<string, boolean>>({ Cloud: true });
+  const [open, setOpen] = useState<Record<string, boolean>>({ "Cloud Platforms": true });
 
   return (
     <div className="mt-6 grid gap-3 sm:grid-cols-2">
@@ -430,12 +459,23 @@ function StackFolders() {
             </button>
             <div className={`grid transition-[grid-template-rows] duration-200 ease-out ${isOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]"}`}>
               <div className="overflow-hidden">
-                <ul className="flex flex-wrap gap-2 px-4 pb-4">
-                  {row.items.map((item) => (
-                    <li key={item} className="rounded-full border border-border px-3 py-1 text-sm text-muted">
-                      {item}
-                    </li>
-                  ))}
+                <ul className={`flex flex-wrap px-4 pb-4 ${row.label === "AI" ? "items-start gap-4" : "gap-2"}`}>
+                  {row.items.map((item) =>
+                    row.label === "AI" ? (
+                      <li key={item} className="group flex w-11 flex-col items-center">
+                        <span className="flex size-11 items-center justify-center rounded-2xl border border-border bg-bg transition duration-200 group-hover:-translate-y-0.5 group-hover:border-fg">
+                          <AiMark name={item} />
+                        </span>
+                        <span className="mt-1 max-h-0 overflow-hidden text-[10px] tracking-wide text-faint opacity-0 transition-all duration-200 group-hover:max-h-4 group-hover:opacity-100">
+                          {item}
+                        </span>
+                      </li>
+                    ) : (
+                      <li key={item} className="rounded-full border border-border px-3 py-1 text-sm text-muted">
+                        {item}
+                      </li>
+                    ),
+                  )}
                 </ul>
               </div>
             </div>
