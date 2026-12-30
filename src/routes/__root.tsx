@@ -4,6 +4,17 @@ import { PreviewHostBridge } from "@/components/preview-host-bridge";
 import appCss from "../styles.css?url";
 
 const APP_NAME = "Nikhil Challa";
+const SITE_URL = "https://www.nikhilchalla.com";
+const ONE_LINE = "I get paid to make production boring. If a deploy is exciting, something already went wrong.";
+
+const personJsonLd = JSON.stringify({
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: APP_NAME,
+  url: SITE_URL,
+  description: ONE_LINE,
+  sameAs: ["https://github.com/Nikhilchalla", "https://www.linkedin.com/in/nikhil-challa"],
+}).replace(/</g, "\\u003c");
 
 const themeBoot = `(function(){try{if(localStorage.getItem("portfolio-theme")==="dark"){document.documentElement.classList.add("dark")}}catch(e){}})()`;
 
@@ -25,6 +36,12 @@ export const Route = createRootRoute({
         href: "https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap",
       },
       { rel: "stylesheet", href: appCss },
+    ],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: personJsonLd,
+      },
     ],
   }),
   component: () => (

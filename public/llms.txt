@@ -1,0 +1,22 @@
+# Nikhil Challa
+
+> Cloud & DevOps engineer in Hyderabad. I get paid to make production boring. If a deploy is exciting, something already went wrong.
+
+## Work
+
+- Tech Mahindra — Software Engineer, DevOps & Cloud, Hyderabad, 2024 — now. Infrastructure, pipelines, and the parts of a system that have to stay up after the deploy. https://www.nikhilchalla.com/#work
+- Mintair — Business Developer, Remote, 2024 — 2026. Partnerships and product growth, alongside the unglamorous fixes that actually move a number.
+- Avalanche Team1 India — Collaborator, Hyderabad, 2025 — now. BuilderHub meetups, workshops, and the occasional hackathon.
+
+## Projects
+
+- OpsPulse. A live service monitor. Health, incidents, and alerts in one workspace, so you see what is down before someone has to say it. https://opspulse.nikhilchalla.com
+- Observability stack. Prometheus, Grafana, and Alertmanager so a cluster can say it is unhappy before users do. https://github.com/Nikhilchalla
+
+## Contact
+
+- Site: https://www.nikhilchalla.com
+- Email: hi@nikhilchalla.com
+- GitHub: https://github.com/Nikhilchalla
+- LinkedIn: https://www.linkedin.com/in/nikhil-challa
+- Resume: https://drive.google.com/file/d/18BWVK21qwZEYniq7V18v-g12tBgtgKjr/view?usp=drive_link
